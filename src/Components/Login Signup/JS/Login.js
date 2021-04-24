@@ -7,18 +7,19 @@ function Amazon_Login(props) {
             <div className="login_block">
                 <Form>
                     <Form.Group controlId="formBasicEmail">
-                        <Form.Label>Email address</Form.Label>
-                        <Form.Control type="email" placeholder="Enter email" />
+                        <Form.Label>UserName</Form.Label>
+                        <br/>
+                        <Form.Control type="email" placeholder="Enter username" />
                         <Form.Text className="text-muted">
                         </Form.Text>
                     </Form.Group>
+                    <br/>
                     <Form.Group controlId="formBasicPassword">
                         <Form.Label>Password</Form.Label>
+                        <br/>
                         <Form.Control type="password" placeholder="Password" />
                     </Form.Group>
-                    <Form.Group controlId="formBasicCheckbox">
-                        <Form.Check type="checkbox" label="Check me out" />
-                    </Form.Group>
+                    <br/>
                     <Button variant="primary" type="submit">
                         Submit
                 </Button>
