@@ -1,0 +1,11 @@
+.login_block{
+    padding: 10%;
+    align-items: center;
+    display: block;
+}
+
+
+.login_block_border{
+    border: black;
+}
+
