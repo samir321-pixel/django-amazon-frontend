@@ -1,5 +1,5 @@
 import logo from './logo.svg';
-import React from "react";
+import React, { useState } from 'react';
 import './App.css';
 import Login from "./Components/Login Signup/JS/Login";
 import {
@@ -8,6 +8,10 @@ import {
   Route,
 } from "react-router-dom";
 function App() {
+  const [token, setToken] = useState();
+  if(!token) {
+    return <Login setToken={setToken} />
+  }
   return (
     <Router>
       <Switch>
