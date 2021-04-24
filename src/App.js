@@ -6,14 +6,13 @@ import {
   BrowserRouter as Router,
   Switch,
   Route,
-  // Link
 } from "react-router-dom";
 function App() {
   return (
     <Router>
-        <Switch>
-          <Route path ="/amazon_login" exact component={Login}></Route>
-        </Switch>
+      <Switch>
+        <Route path="/amazon_login" exact component={Login}></Route>
+      </Switch>
     </Router>
   );
 }
