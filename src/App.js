@@ -9,7 +9,8 @@ import {
 } from "react-router-dom";
 function App() {
   const [token, setToken] = useState();
-  if(!token) {
+  if (!token) {
+    console.log("IN app js set token found",setToken)
     return <Login setToken={setToken} />
   }
   return (

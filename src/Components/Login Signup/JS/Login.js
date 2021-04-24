@@ -1,6 +1,5 @@
 import React from 'react'
 import './login.css'
-import axios from 'axios';
 import { useState } from 'react';
 import PropTypes from 'prop-types';
 
@@ -13,22 +12,21 @@ async function loginUser(credentials) {
         },
         body: JSON.stringify(credentials)
     })
-        .then((response) => {
-            response.json().then(data => ({
-                data: data,
-                status: response.status
-            })).then(res => {
-                console.log( res.data)
-            })
-            // const json= JSON.stringify(response)
-            // console.log(response.json())
-            // const data =  response.json()
-            // const information =  data
-            // console.log(information)
-            // console.log(response.json())
-            //console.log(JSON.stringify(response.json()))
-            // const data=JSON.stringify(response.json())
-        })
+        // .then((response) => {
+        //     response.json().then(data => ({
+        //         data: data,
+        //     })).then(res => {
+        //         const key=res.data.key
+        //         console.log(res.data, key)
+        //     })
+        // })
+        .then(data=>data.json().then(data=>({
+            data:data,
+        })).then(res=>{
+            const key=res.data.key
+            console.log("token ", key)
+            return key
+        }))
 }
 export default function Amazon_Login({ setToken }) {
     const [username, setUserName] = useState();
@@ -39,7 +37,8 @@ export default function Amazon_Login({ setToken }) {
             username,
             password
         });
-        //setToken(token);
+        console.log("set token is",token)
+        setToken(token);
     }
 
     return (
