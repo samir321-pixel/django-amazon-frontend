@@ -1,74 +1,71 @@
-import React from 'react'
-import './login.css'
-import { useState } from 'react';
-import PropTypes from 'prop-types';
-async function loginUser(credentials) {
-    
-    return fetch('http://127.0.0.1:8000/auth/login/', {
-        method: 'POST',
-        headers: {
-            'Content-Type': 'application/json'
-        },
-        body: JSON.stringify(credentials)
-    })
-        // .then((response) => {
-        //     response.json().then(data => ({
-        //         data: data,
-        //     })).then(res => {
-        //         const key=res.data.key
-        //         console.log(res.data, key)
-        //     })
-        // })
-        .then(data=>data.json().then(data=>({
-            data:data,
-            status:data.status,
-        })).then(res=>{
-            const key=res.data.key
-            const login_data=[key, data.status]
-            return login_data
-        }))
-}
-export default function Amazon_Login({ setToken }) {
-    const [username, setUserName] = useState();
-    const [password, setPassword] = useState();
-    const handleSubmit = async e => {
-        e.preventDefault();
-        const token = await loginUser({
-            username,
-            password
-        });
-        console.log("set token is",token[0])
-        if (token[1]==200){
-            console.log("Login Successfull")
-        }
-        else{
-            console.log("login Failed")
-        }
-        setToken(token[0]);
+import React, { Component } from "react";
+import axios from "axios";
+
+export default class Login extends Component {
+    constructor(props) {
+        super(props);
+
+        this.state = {
+            username: "",
+            password: "",
+            loginErrors: ""
+        };
+
+        this.handleSubmit = this.handleSubmit.bind(this);
+        this.handleChange = this.handleChange.bind(this);
     }
 
-    return (
-        <div className="login_block_border">
-            <div className="login_block">
-                <h1>Please Log In</h1>
-                <form onSubmit={handleSubmit}>
-                    <label>
-                        <p>Username</p>
-                        <input type="text" onChange={e => setUserName(e.target.value)} />
-                    </label>
-                    <label>
-                        <p>Password</p>
-                        <input type="password" onChange={e => setPassword(e.target.value)} />
-                    </label>
-                    <div>
-                        <button type="submit" >Submit</button>
-                    </div>
+    handleChange(event) {
+        this.setState({
+            [event.target.name]: event.target.value
+        });
+    }
+
+    handleSubmit(event) {
+        const { username, password } = this.state;
+        const body = { "username": username, "password": password }
+        // console.log(axios.post("http://127.0.0.1:8000/auth/login/",))
+        axios
+            .post(
+                "http://127.0.0.1:8000/auth/login/",{
+                    "username":username,
+                    "password":password
+                }, {withCredentials:true}
+            )
+            .then((response)=>{
+                console.log(response.data)
+            })
+            .catch(error => {
+                console.log("login error", error);
+            });
+        event.preventDefault();
+    }
+
+    render() {
+        return (
+            <div>
+                <form onSubmit={this.handleSubmit}>
+                    <input
+                        type="text"
+                        name="username"
+                        placeholder="username"
+                        value={this.state.username}
+                        onChange={this.handleChange}
+                        required
+                    />
+
+                    <input
+                        type="password"
+                        name="password"
+                        placeholder="Password"
+                        value={this.state.password}
+                        onChange={this.handleChange}
+                        required
+                    />
+
+                    <button type="submit">Login</button>
                 </form>
             </div>
-        </div>
-    )
-}
-
-Amazon_Login.propTypes = {
-    setToken: PropTypes.func.isRequired
+        );
+    }
 }
