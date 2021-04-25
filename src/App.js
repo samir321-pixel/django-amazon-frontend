@@ -5,6 +5,7 @@ import Login from "./Components/Login Signup/JS/Login";
 import Home from "./Components/Home/Home"
 import {
   BrowserRouter as Router,
+  Switch,
   Route,
 } from "react-router-dom";
 function App() {
@@ -15,10 +16,10 @@ function App() {
   }
   return (
     <Router>
-     
+      <Switch>
         <Route path="/" exact component={Home}></Route>
         <Route path="/amazon_login" exact component={Login}></Route>
-    
+      </Switch>
     </Router>
   );
 }
