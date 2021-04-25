@@ -2,9 +2,8 @@ import React from 'react'
 import './login.css'
 import { useState } from 'react';
 import PropTypes from 'prop-types';
-
 async function loginUser(credentials) {
-
+    
     return fetch('http://127.0.0.1:8000/auth/login/', {
         method: 'POST',
         headers: {
@@ -22,10 +21,11 @@ async function loginUser(credentials) {
         // })
         .then(data=>data.json().then(data=>({
             data:data,
+            status:data.status,
         })).then(res=>{
             const key=res.data.key
-            console.log("token ", key)
-            return key
+            const login_data=[key, data.status]
+            return login_data
         }))
 }
 export default function Amazon_Login({ setToken }) {
@@ -37,8 +37,14 @@ export default function Amazon_Login({ setToken }) {
             username,
             password
         });
-        console.log("set token is",token)
-        setToken(token);
+        console.log("set token is",token[0])
+        if (token[1]==200){
+            console.log("Login Successfull")
+        }
+        else{
+            console.log("login Failed")
+        }
+        setToken(token[0]);
     }
 
     return (
