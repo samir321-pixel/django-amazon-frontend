@@ -1,2 +1,1 @@
 # django-amazon-frontend
-H
