@@ -1,5 +1,3 @@
 # django-amazon-frontend
 d
-
-
 '
