@@ -1,2 +1,2 @@
 # django-amazon-frontend
-ss
+ds
