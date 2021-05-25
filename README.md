@@ -1,6 +1,5 @@
 # django-amazon-frontend
-asds
-
+as
 Ee
 
 
