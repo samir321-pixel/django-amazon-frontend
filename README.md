@@ -1,1 +1,1 @@
-# django-amazon-front
+# django-amazon-fron
