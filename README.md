@@ -1,11 +1,5 @@
 # django-amazon-fronte
 
-    
-  
-
-
-     
-    
-  
+ 
 
   
